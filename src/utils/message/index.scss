@@ -1,0 +1,123 @@
+.ever-msg__success {
+    min-width: 320px;
+    background-color: #F5FCF2;
+    border: 1px solid rgba(82, 196, 26, 0.15);
+    .el-message__content {
+        font-size: 14px;
+        color: #3E4A6B;
+    }
+    .el-message-icon--success {
+        width: 14px;
+        height: 14px;
+        color: rgba(82, 196, 26, 1);
+    }
+}
+.ever-msg_new{
+    background-color: #ffffff !important;
+    box-shadow: #dbdbdb70 0px 8px 19px 5px;
+    border: 0;
+}
+
+.ever-msg__error {
+    min-width: 320px;
+    background-color: #FEF6F6;
+    border: 1px solid rgba(245, 34, 45, 0.15);
+
+    .el-message__content {
+        font-size: 14px;
+        color: #3E4A6B;
+        width: 90%;
+        white-space: pre-line;
+        /* 保留空格和换行 */
+        overflow-wrap: break-word; //设置超出宽度换行展示
+    }
+
+    .el-message-icon--success {
+        width: 14px;
+        height: 14px;
+        color: rgba(245, 34, 45, 1);
+    }
+}
+.ever-msg__warn {
+    width: 420px;
+}
+.ever-msg__warn,
+.ever-msg__delete {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: 24px;
+    padding-right: 32px;
+    .el-message-box__header {
+        height: 0;
+        padding: 0;
+    }
+    .el-message-box__message {
+        width: 100%;
+    }
+    .el-message-box__message > p {
+        display: flex;
+    }
+    .el-message-box__content {
+        padding-top: 0;
+        padding-bottom: 22px;
+        padding-right: 0;
+        padding-left: 0;
+    }
+    .el-message-box__btns {
+        padding-top: 0;
+        padding-right: 0;
+    }
+
+    .ever-msg__img {
+        box-sizing: border-box;
+        display: inline-block;
+        flex-shrink: 0;
+        width: 51px;
+        padding-right: 20px;
+        padding-left: 9px;
+        img {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+        }
+    }
+    .ever-msg__text {
+        box-sizing: border-box;
+        display: inline-block;
+        p {
+            line-height: 22px;
+        }
+
+        .ever-msg-text__title {
+            padding-top: 2px;
+            padding-bottom: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            height: 32px;
+            line-height: 22px;
+            color: rgba(62, 74, 107, 0.85);
+        }
+        .ever-msg-text__content {
+            max-height: 100px;
+            overflow: auto;
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(62, 74, 107, 0.65);
+        }
+    }
+        .ever-msg__text_new {
+        width: 100%;
+
+        .ever-msg-text__title_new {
+            text-align: center;
+        }
+        .ever-msg-text__content_new {
+            text-align: center;
+    }
+}
+
+    .ever-msg-text__title--stand {
+        padding-top: 24px !important;
+        padding-bottom: 25px !important;
+    }
+}

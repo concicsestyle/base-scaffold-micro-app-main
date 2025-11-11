@@ -1,0 +1,92 @@
+[submodule "src/api/bizTest"]
+	path = src/api/bizTest
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/api-biztest.git
+	branch = master
+
+[submodule "src/api/common"]
+	path = src/api/common
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/api-common.git
+	branch = master
+
+[submodule "src/api/infra"]
+	path = src/api/infra
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/api-infra.git
+	branch = master
+
+[submodule "src/api/workflow"]
+	path = src/api/workflow
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/api-workflow.git
+	branch = master
+
+[submodule "src/assets"]
+	path = src/assets
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/assets.git
+	branch = master
+
+[submodule "src/components"]
+	path = src/components
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/components.git
+	branch = master
+
+[submodule "src/directive"]
+	path = src/directive
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/directive.git
+	branch = master
+
+[submodule "src/layout"]
+	path = src/layout
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/layout.git
+	branch = master
+
+[submodule "src/plugins"]
+	path = src/plugins
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/plugins.git
+	branch = master
+
+[submodule "src/utils"]
+	path = src/utils
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/utils.git
+	branch = master
+
+[submodule "src/views/bizTest"]
+	path = src/views/bizTest
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/views-biztest.git
+	branch = master
+
+[submodule "src/views/common"]
+	path = src/views/common
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/views-common.git
+	branch = master
+
+[submodule "src/views/infra"]
+	path = src/views/infra
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/views-infra.git
+	branch = master
+
+[submodule "src/views/microApp"]
+	path = src/views/microApp
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/views-microapp.git
+	branch = master
+
+[submodule "src/views/workflow"]
+	path = src/views/workflow
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/views-workflow.git
+	branch = master
+[submodule "assets"]
+	path = assets
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/assets.git
+[submodule "components"]
+	path = components
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/components.git
+[submodule "directive"]
+	path = directive
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/directive.git
+[submodule "layout"]
+	path = layout
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/layout.git
+[submodule "plugins"]
+	path = plugins
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/plugins.git
+[submodule "utils"]
+	path = utils
+	url = https://git.erzhong-heavy.com:11210/ms-foundation/base-scaffold/micro-main-sub/utils.git
