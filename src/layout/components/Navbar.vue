@@ -329,6 +329,10 @@ const logout = async () => {
     type: 'warning'
   } as ElMessageBoxOptions);
   userStore.logout().then(() => {
+    if(window.location.href.indexOf("mom.sinomach") > -1){
+      window.location.href = "https://portal.sinomach-he.cn:12345/portal/home"
+      return
+    }
     router.replace({
       path: '/login',
       query: {
