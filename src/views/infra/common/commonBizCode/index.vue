@@ -32,9 +32,7 @@
               <template #default="{ node, data }">
                 <div class="flex items-center justify-center gap-2" style="font-size: 14px">
                   <div class="flex items-center flex-1 max-w-[150px] overflow-hidden">
-                    <el-icon :size="12" class="mr-1">
-                      <Grid />
-                    </el-icon>
+                    <el-icon :size="12" class="mr-1"><Grid /></el-icon>
                     <el-tooltip effect="dark" :content="data.groupName" placement="top-start">
                       <span class="whitespace-nowrap overflow-hidden text-ellipsis">
                         {{ data.groupName }}
@@ -554,7 +552,7 @@ const handleBizCodeRuleAdd = () => {
       indexNum: bizCodeRuleList.value.length + 1
     }
   };
-  bizCodeRuleDialogRef.value?.acceptParams(params, bizCodeRuleList.value);
+  bizCodeRuleDialogRef.value?.acceptParams(params);
 };
 
 /** 业务编码规则修改按钮操作 */
@@ -562,14 +560,12 @@ const handleBizCodeRuleUpdate = async (row: BizCodeRuleVO) => {
   console.log('handleBizCodeRuleUpdate', row);
   const _id = row?.id;
   const res = await getBizCodeRule(_id);
-  // 获取除自己以外的业务编码规则
-  const exceptSelfRuleList = bizCodeRuleList.value.filter((item: any) => item.id !== _id);
   Object.assign(row, res.data);
   const params = {
     title: '修改业务编码规则',
     row: row
   };
-  bizCodeRuleDialogRef.value?.acceptParams(params, exceptSelfRuleList);
+  bizCodeRuleDialogRef.value?.acceptParams(params);
 };
 
 /** 业务编码规则删除按钮操作 */

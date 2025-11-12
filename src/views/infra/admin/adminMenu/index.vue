@@ -40,9 +40,6 @@
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" @click="handleCascadeDelete" :loading="deleteLoading">级联删除</el-button>
           </el-col>
-          <el-col :span="1.5">
-            <el-button type="primary" plain icon="Download" @click="handleBasePlatformExport">导出基础平台格式菜单</el-button>
-          </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
@@ -75,12 +72,6 @@
         <el-table-column prop="status" label="状态" align="center" width="80">
           <template #default="scope">
             <dict-tag :options="normal_disable" :value="scope.row.status" />
-          </template>
-        </el-table-column>
-        <el-table-column label="自有菜单" align="center" prop="selfMenuFlag" width="80">
-          <template #default="scope">
-            <dict-tag v-if="scope.row?.selfMenuFlag !== undefined" :options="common_flag" :value="scope.row.selfMenuFlag" />
-            <span v-else>- -</span>
           </template>
         </el-table-column>
         <el-table-column label="创建时间" align="center" prop="createTime">
@@ -281,23 +272,6 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item prop="selfMenuFlag">
-              <template #label>
-                <span>
-                  <el-tooltip content="自有菜单标识，标记数据同步时是否进行覆盖。1-不覆盖；其他-覆盖。" placement="top">
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                  自有菜单标识
-                </span>
-              </template>
-              <el-select v-model="form.selfMenuFlag" placeholder="请选择" clearable>
-                <el-option v-for="dict in common_flag" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)" />
-              </el-select>
-            </el-form-item>
-          </el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -343,7 +317,7 @@ interface MenuOptionsType {
 }
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-const { menu_show_hide_status, normal_disable, common_flag } = toRefs<any>(proxy?.useDict('menu_show_hide_status', 'normal_disable', 'common_flag'));
+const { menu_show_hide_status, normal_disable } = toRefs<any>(proxy?.useDict('menu_show_hide_status', 'normal_disable'));
 
 const menuList = ref<MenuVO[]>([]);
 const loading = ref(true);
@@ -371,8 +345,7 @@ const initFormData = {
   isFrame: '1',
   isCache: '0',
   visible: '0',
-  status: '0',
-  selfMenuFlag: undefined
+  status: '0'
 };
 const data = reactive<PageData<MenuForm, MenuQuery>>({
   form: { ...initFormData },
@@ -502,7 +475,7 @@ const cancelCascade = () => {
 /** 删除提交按钮 */
 const submitDeleteForm = async () => {
   const menuIds = menuTreeRef.value?.getCheckedKeys();
-  if (menuIds.length < 0) {
+  if (menuIds.length <= 0) {
     proxy?.$modal.msgWarning('请选择要删除的菜单');
     return;
   }
@@ -512,11 +485,6 @@ const submitDeleteForm = async () => {
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
   deleteDialog.visible = false;
-};
-
-/** 导出导出基础平台格式菜单按钮操作 */
-const handleBasePlatformExport = () => {
-  proxy?.download('infra/admin/admin/menu/exportAllMenu', {}, `菜单数据_${new Date().getTime()}.xlsx`);
 };
 
 onMounted(() => {

@@ -34,15 +34,6 @@
       <el-form-item v-if="form.ruleType === 'random_char'" label="字符长度" prop="randomCharLength">
         <el-input-number v-model="form.randomCharLength" placeholder="请输入字符长度" :min="8" style="width: 200px" />
       </el-form-item>
-      <el-form-item v-if="form.ruleType !== 'random_char'" label="刷新规则" prop="ruleRefreshList">
-        <el-select v-model="form.refreshIdList" placeholder="请选择刷新规则" multiple>
-          <el-option v-for="dict in refreshRuleOptionList" :key="dict.id" :label="getRuleTypeLabel(dict.ruleType)" :value="dict.id">
-            <template>
-              <dict-tag :options="common_biz_code_rule_type" :value="dict.ruleType" />
-            </template>
-          </el-option>
-        </el-select>
-      </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-radio-group v-model="form.status">
           <el-radio v-for="dict in common_status" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
@@ -59,10 +50,9 @@
 </template>
 <script setup name="BizCodeRuleDialog" lang="ts">
 import { addBizCodeRule, updateBizCodeRule } from '@/api/infra/common/CommonBizCodeRule';
-import { BizCodeRuleQuery, BizCodeRuleForm, BizRuleRefreshVO, BizCodeRuleVO } from '@/api/infra/common/CommonBizCodeRule/types';
+import { BizCodeRuleQuery, BizCodeRuleForm } from '@/api/infra/common/CommonBizCodeRule/types';
 import { listBizCode } from '@/api/infra/common/commonBizCode';
 import { BizCodeVO } from '@/api/infra/common/commonBizCode/types';
-
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { common_biz_code_rule_type, common_status, date_time_format } = toRefs<any>(
   proxy?.useDict('common_biz_code_rule_type', 'common_status', 'date_time_format')
@@ -87,9 +77,7 @@ const initFormData: BizCodeRuleForm = {
   serialNumStepLength: 1,
   randomCharLength: undefined,
   indexNum: 1,
-  status: '1',
-  ruleRefreshList: [],
-  refreshIdList: []
+  status: '1'
 };
 const data = reactive<PageData<BizCodeRuleForm, BizCodeRuleQuery>>({
   form: { ...initFormData },
@@ -177,23 +165,16 @@ const data = reactive<PageData<BizCodeRuleForm, BizCodeRuleQuery>>({
 const { form, rules } = toRefs(data);
 
 const bizCodeList = ref<BizCodeVO[]>([]);
-const refreshRuleOptionList = ref<BizCodeRuleVO[]>([]); // 可供选择的刷新规则列表
 
 /** 打开弹窗，接收参数 */
-const acceptParams = async (params: DialogOption, exceptSelfRuleList: BizCodeRuleVO[]) => {
+const acceptParams = async (params: DialogOption) => {
   reset();
   await getBizCodeList();
   dialog.visible = true;
   dialog.title = params.title;
-  console.log(params.row);
-  refreshRuleOptionList.value = exceptSelfRuleList;
   if (params.row?.id) {
     // 修改
     form.value = params.row;
-    // 处理回显
-    if (params.row.ruleRefreshList && Array.isArray(params.row.ruleRefreshList)) {
-      form.value.refreshIdList = params.row.ruleRefreshList.map((item) => item.bindRuleId);
-    }
   } else {
     // 新增
     form.value = { ...initFormData };
@@ -202,12 +183,6 @@ const acceptParams = async (params: DialogOption, exceptSelfRuleList: BizCodeRul
       form.value.indexNum = params.row.indexNum;
     }
   }
-};
-
-/** 获取规则类型对应的中文标签 */
-const getRuleTypeLabel = (ruleType: string) => {
-  const dict = common_biz_code_rule_type.value?.find((item: any) => item.value === ruleType);
-  return dict ? dict.label : ruleType;
 };
 
 /** 查询业务编码列表 */

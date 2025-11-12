@@ -307,9 +307,9 @@ const handleOrderChange = (prop: string, order: string) => {
   queryParams.value.isAsc = isAscArr.join(',');
   getList();
 };
-/** 跳转至配置管理页 */
+/** 任务日志列表查询 */
 const handleOssConfig = () => {
-  router.push('/infra/commonOssConfig/config');
+  router.push('/common/commonOssConfig/index');
 };
 /** 文件按钮操作 */
 const handleFile = () => {

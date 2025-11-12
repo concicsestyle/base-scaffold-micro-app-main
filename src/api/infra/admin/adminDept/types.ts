@@ -5,7 +5,6 @@ export interface DeptQuery extends PageQuery {
   deptName?: string;
   deptCategory?: string;
   deptCode: string;
-  financialCode?: string;
   status?: number;
 }
 
@@ -21,7 +20,6 @@ export interface DeptVO extends BaseEntity {
   deptName: string;
   deptCategory: string;
   deptCode: string;
-  financialCode: string;
   orderNum: number;
   leader: string;
   phone: string;
@@ -56,7 +54,6 @@ export interface DeptForm {
   deptName?: string;
   deptCategory?: string;
   deptCode?: string;
-  financialCode?: string;
   orderNum?: number;
   leader?: string;
   phone?: string;

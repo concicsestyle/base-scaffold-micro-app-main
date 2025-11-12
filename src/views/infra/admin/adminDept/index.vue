@@ -20,20 +20,12 @@
                     <el-option v-for="dict in dept_category" :key="dict.value" :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
-                <el-form-item label="财务编码" prop="financialCode">
-                  <el-input
-                    v-model="queryParams.financialCode"
-                    placeholder="请输入财务编码"
-                    clearable
-                    style="width: 240px"
-                    @keyup.enter="handleQuery"
-                  />
-                </el-form-item>
                 <el-form-item label="状态" prop="status">
                   <el-select v-model="queryParams.status" placeholder="部门状态" clearable>
                     <el-option v-for="dict in normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
+                <br />
                 <el-form-item style="margin-left: 20px">
                   <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
                   <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -53,48 +45,46 @@
           <el-col :span="1.5">
             <el-button v-hasPermi="['adminAdmin:dept:add']" type="primary" plain icon="Plus" @click="handleAdd()">新增 </el-button>
           </el-col>
-<!--          <el-col :span="1.5">-->
-<!--            <el-button type="info" plain icon="Sort" @click="handleToggleExpandAll">展开/折叠</el-button>-->
-<!--          </el-col>-->
+          <el-col :span="1.5">
+            <el-button type="info" plain icon="Sort" @click="handleToggleExpandAll">展开/折叠</el-button>
+          </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
 
-      <!--      <el-table-->
-      <!--        ref="deptTableRef"-->
-      <!--        v-loading="loading"-->
-      <!--        :data="deptList"-->
-      <!--        row-key="deptId"-->
-      <!--        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"-->
-      <!--        :default-expand-all="isExpandAll"-->
-      <!--        :expand-row-keys="expandRowKeys"-->
-      <!--        border-->
-      <!--        height="650"-->
-      <!--      >-->
-      <el-table v-loading="loading" :data="deptList" border height="520">
+      <el-table
+        ref="deptTableRef"
+        v-loading="loading"
+        :data="deptList"
+        row-key="deptId"
+        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+        :default-expand-all="isExpandAll"
+        :expand-row-keys="expandRowKeys"
+        border
+        height="650"
+      >
         <el-table-column prop="deptId" label="部门id" v-if="false"></el-table-column>
-        <el-table-column prop="deptName" align="center" label="部门名称" ></el-table-column>
-        <el-table-column prop="deptCategory" align="center" label="部门类别" width="150">
+        <el-table-column prop="deptName" label="部门名称" width="400"></el-table-column>
+        <el-table-column prop="deptCategory" align="center" label="部门类别">
           <template #default="scope">
             <dict-tag v-if="scope.row.deptCategory" :options="dept_category" :value="scope.row.deptCategory" />
           </template>
         </el-table-column>
         <el-table-column prop="deptCode" align="center" label="部门编码" width="300"></el-table-column>
-        <el-table-column prop="financialCode" align="center" label="财务编码" width="300"></el-table-column>
         <!--        <el-table-column prop="phone" align="center" label="联系电话"></el-table-column>-->
         <!--        <el-table-column prop="email" align="center" label="邮箱"></el-table-column>-->
-        <el-table-column prop="status" align="center" label="状态" width="100">
+        <el-table-column prop="status" align="center" label="状态">
           <template #default="scope">
             <dict-tag :options="normal_disable" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column prop="orderNum" align="center" label="排序" width="80"></el-table-column>
+        <el-table-column prop="orderNum" align="center" label="排序" width="100"></el-table-column>
         <!--        <el-table-column label="创建时间" align="center" prop="createTime">-->
         <!--          <template #default="scope">-->
         <!--            <span>{{ proxy.parseTime(scope.row.createTime) }}</span>-->
         <!--          </template>-->
         <!--        </el-table-column>-->
-        <el-table-column align="center" label="操作" width="200">
+        <el-table-column fixed="right" align="center" label="操作">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
               <el-button v-hasPermi="['adminAdmin:dept:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" />
@@ -108,8 +98,6 @@
           </template>
         </el-table-column>
       </el-table>
-
-      <pagination v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
     <el-dialog v-model="dialog.visible" :title="dialog.title" destroy-on-close center draggable append-to-body width="600px">
@@ -142,11 +130,6 @@
           <el-col :span="12">
             <el-form-item label="部门编码" prop="deptCode">
               <el-input v-model="form.deptCode" placeholder="请输入部门名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="财务编码" prop="financialCode">
-              <el-input v-model="form.financialCode" placeholder="请输入财务编码" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -191,7 +174,7 @@
 </template>
 
 <script setup name="Dept" lang="ts">
-import { pageListDept, listDept, getDept, delDept, addDept, updateDept, listDeptExcludeChild } from '@/api/infra/admin/adminDept';
+import { listDept, getDept, delDept, addDept, updateDept, listDeptExcludeChild } from '@/api/infra/admin/adminDept';
 import { DeptForm, DeptQuery, DeptVO } from '@/api/infra/admin/adminDept/types';
 import { UserVO } from '@/api/infra/admin/adminUser/types';
 import { listUserByDeptId } from '@/api/infra/admin/adminUser';
@@ -213,7 +196,6 @@ const deptOptions = ref<DeptOptionsType[]>([]);
 const isExpandAll = ref(false);
 const deptUserList = ref<UserVO[]>([]);
 const expandRowKeys = ref<any[]>([]);
-const total = ref(0);
 
 const dialog = reactive<DialogOption>({
   visible: false,
@@ -230,7 +212,6 @@ const initFormData: DeptForm = {
   deptName: undefined,
   deptCategory: undefined,
   deptCode: undefined,
-  financialCode: undefined,
   orderNum: 0,
   leader: undefined,
   phone: undefined,
@@ -245,7 +226,6 @@ const initData: PageData<DeptForm, DeptQuery> = {
     deptName: undefined,
     deptCategory: undefined,
     deptCode: undefined,
-    financialCode: undefined,
     status: undefined
   },
   rules: {
@@ -264,24 +244,19 @@ const activeNames = ref(['defaultSearch']);
 
 /** 查询菜单列表 */
 const getList = async () => {
-  // loading.value = true;
-  // const res = await listDept(queryParams.value);
-  // const data = proxy?.handleTree<DeptVO>(res.data, 'deptId');
-  // if (data) {
-  //   // 设置默认展开行
-  //   expandRowKeys.value = data.map((item) => {
-  //     return String(item.deptId);
-  //   });
-  //   deptList.value = data;
-  // }
-  // setTimeout(() => {
-  //   loading.value = false;
-  // }, 3000);
   loading.value = true;
-  const res = await pageListDept(queryParams.value);
-  deptList.value = res.rows;
-  total.value = res.total;
-  loading.value = false;
+  const res = await listDept(queryParams.value);
+  const data = proxy?.handleTree<DeptVO>(res.data, 'deptId');
+  if (data) {
+    // 设置默认展开行
+    expandRowKeys.value = data.map((item) => {
+      return String(item.deptId);
+    });
+    deptList.value = data;
+  }
+  setTimeout(() => {
+    loading.value = false;
+  }, 3000);
 };
 
 /** 查询当前部门的所有用户 */
@@ -389,7 +364,6 @@ onMounted(() => {
 
 import AdvancedSearch, { type SearchCondition, type SearchField } from '@/components/AdvancedSearch/index.vue';
 import { jsonToHexUpperCase } from '@/utils/common';
-import { listPost } from '@/api/infra/admin/adminPost';
 
 // 定义搜索字段配置 - 通过props传递给高级搜索组件
 const searchFields: SearchField[] = [
@@ -406,13 +380,6 @@ const searchFields: SearchField[] = [
     type: 'text',
     operators: ['eq', 'like'],
     placeholder: '请输入部门编码'
-  },
-  {
-    label: '财务编码',
-    value: 'financialCode',
-    type: 'text',
-    operators: ['eq', 'like'],
-    placeholder: '请输入财务编码'
   },
   {
     label: '部门类别',
@@ -446,7 +413,6 @@ const handleAdvancedSearch = async (params: { conditions: SearchCondition[] }) =
   try {
     // 清空已有搜索条件
     queryFormRef.value?.resetFields();
-    queryParams.value.pageNum = 1;
     // 赋值
     console.log('高级搜索 params', params);
     queryParams.value.conditionsStr = jsonToHexUpperCase(JSON.stringify(params.conditions));

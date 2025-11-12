@@ -110,17 +110,9 @@ export interface BizCodeRuleForm extends BaseEntity {
    * 状态
    */
   status?: string;
-
-  /**
-   * 刷新规则列表
-   * */
-  ruleRefreshList?: BizRuleRefreshVO[];
-
-  refreshIdList?: string[];
 }
 
 export interface BizCodeRuleQuery extends PageQuery {
-  bizCode?: string;
   /**
    * 业务编码id
    */
@@ -175,13 +167,4 @@ export interface BizCodeRuleQuery extends PageQuery {
    * 日期范围参数
    */
   params?: any;
-}
-
-export interface BizRuleRefreshVO {
-  bindRule: BizCodeRuleQuery;
-  bindRuleId: number;
-  currentValue: string;
-  delFlag: string;
-  id: number;
-  ruleId: number;
 }

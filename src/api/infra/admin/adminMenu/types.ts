@@ -48,7 +48,6 @@ export interface MenuVO extends BaseEntity {
   status: string;
   icon: string;
   remark: string;
-  selfMenuFlag?: string | number;
 }
 
 export interface MenuForm {
@@ -71,5 +70,4 @@ export interface MenuForm {
   remark?: string;
   query?: string;
   perms?: string;
-  selfMenuFlag?: string | number;
 }

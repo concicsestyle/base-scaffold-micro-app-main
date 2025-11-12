@@ -2,15 +2,6 @@ import request from '../../../../utils/request';
 import { AxiosPromise } from 'axios';
 import { DeptForm, DeptQuery, DeptTreeVO, DeptVO } from './types';
 
-// 分页查询部门列表
-export const pageListDept = (query?: DeptQuery) => {
-  return request({
-    url: 'infra/admin/admin/dept/pageList',
-    method: 'get',
-    params: query
-  });
-};
-
 // 查询部门列表
 export const listDept = (query?: DeptQuery) => {
   return request({
