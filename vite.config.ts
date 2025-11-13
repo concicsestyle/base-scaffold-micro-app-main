@@ -74,6 +74,10 @@ export default defineConfig(({ mode, command }) => {
         'image-conversion',
         'element-plus/es/components/**/css'
       ]
+    },
+    // 构建配置
+    build: {
+      outDir: 'dist/sub-micro-app-main'
     }
   };
 });

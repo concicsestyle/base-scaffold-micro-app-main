@@ -143,7 +143,7 @@ onMounted(async () => {
   // 查询详情
   const routerDetailRes = await getRouterDetail({ menuCode: firstLevelPath, moduleFlag: microAppCode ? 1 : '' });
   const routerDetail = routerDetailRes?.data;
-  // console.log('routerDetail: ', routerDetail);
+  console.log('routerDetail: ', routerDetail);
   if (routerDetail?.moduleInfo?.baseUrl) {
     baseUrl = routerDetail?.moduleInfo?.baseUrl;
   } else {
@@ -151,6 +151,7 @@ onMounted(async () => {
       baseUrl = getBaseUrl(routerDetail?.moduleInfo?.path);
     }
   }
+  // baseUrl = 'http://localhost:19901/sub-micro-app-basic/'
   subMicroAppCode.value = firstLevelPath;
   subMicroAppUrl.value = baseUrl;
   console.log('subMicroAppCode: ', subMicroAppCode.value);

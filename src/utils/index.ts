@@ -405,14 +405,14 @@ export function getFirstLevelPath(input?: string | null): string {
 }
 
 /**
- * 从完整URL中解析出基础路径（协议 + 主机 + 端口）
+ * 从完整URL中解析出基础路径（协议 + 主机 + 端口 + 一级路径）
  * 示例：
- * - 输入: http://localhost:19888/sub-micro-app-001/infra → 输出: http://localhost:19888
- * - 输入: https://example.com/path → 输出: https://example.com
+ * - 输入: http://localhost:19888/sub-micro-app-001/infra → 输出: http://localhost:19888/sub-micro-app-001
+ * - 输入: https://example.com/path → 输出: https://example.com/path
  * - 输入: https://www.abc.com:8080 → 输出: https://www.abc.com:8080
  *
  * @param fullUrl 完整的URL字符串（如 http://xxx:port/... 或 https://domain/...）
- * @returns 基础路径（协议+主机+端口），解析失败返回空字符串
+ * @returns 基础路径（协议+主机+端口+一级路径），解析失败返回空字符串
  */
 export function getBaseUrl(fullUrl: string): string {
   if (!fullUrl || typeof fullUrl !== 'string') {
@@ -421,8 +421,10 @@ export function getBaseUrl(fullUrl: string): string {
   try {
     // 使用URL构造函数解析，自动处理协议、主机、端口
     const url = new URL(fullUrl);
-    // 协议（如 http:）+ 主机（含端口，如 localhost:19888 或 example.com）
-    return `${url.protocol}//${url.host}`;
+    // 获取第一级路径
+    const firstLevelPath = getFirstLevelPath(url.pathname);
+    // 协议（如 http:）+ 主机（含端口，如 localhost:19888 或 example.com）+ 第一级路径
+    return `${url.protocol}//${url.host}${firstLevelPath ? '/' + firstLevelPath + '/' : ''}`;
   } catch (error) {
     // 无效URL格式（如缺少协议、格式错误等）
     return '';

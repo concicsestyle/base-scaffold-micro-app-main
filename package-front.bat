@@ -33,11 +33,11 @@ if exist "dist" (
     echo Dist directory not found, skipping deletion
 )
 
-rem Execute npm build:dev command
-echo Running build:dev command...
-call npm run build:dev
+rem Execute npm build:test command
+echo Running build:test command...
+call npm run build:test
 if !errorlevel! neq 0 (
-    echo Error: npm build:dev failed
+    echo Error: npm build:test failed
     exit /b 1
 )
 echo Frontend build completed
